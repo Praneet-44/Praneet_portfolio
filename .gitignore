@@ -1,5 +1,7 @@
-# Raw source photos (copied to assets/images/)
+# Personal & raw source photos (kept local, excluded from Git)
 WhatsApp Image *.jpeg
+assets/images/praneet-portrait.jpg
+assets/images/praneet-studio.jpg
 
 # OS & editor artifacts
 .DS_Store
