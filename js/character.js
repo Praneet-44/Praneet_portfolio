@@ -212,7 +212,7 @@
     if (page === "skills.html") {
       return [
         "From Java, C/C++, and JavaScript to React, Node.js, MongoDB, and Apache JMeter.",
-        "I also work heavily with Vibe Coding, AI Agents, and Prompt Engineering."
+        "I also work with AI Agents, modern web technologies, and AI Prompt Engineering."
       ];
     }
     if (page === "about.html") {

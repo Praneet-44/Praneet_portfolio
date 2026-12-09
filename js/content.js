@@ -24,7 +24,7 @@ window.PORTFOLIO_DATA = {
     portraitImage: "assets/images/praneet-portrait.jpg",
     studioImage: "assets/images/praneet-studio.jpg",
     objective:
-      "Motivated Information Technology student passionate about software development, web technologies, Vibe Coding, and AI Prompt Engineering. Seeking opportunities to apply technical skills, contribute to innovative projects, and gain hands-on experience in emerging technologies."
+      "Motivated Information Technology student passionate about software development, web technologies and AI Prompt Engineering. Seeking opportunities to apply technical skills, contribute to innovative projects, and gain hands-on experience in emerging technologies."
   },
 
   stats: [
