@@ -601,13 +601,68 @@
     ctx.fillRect(158, 134, 3, 5);
     ctx.fillRect(174, 134, 3, 5);
 
-    // Clean Chair Back & Stem
-    ctx.fillStyle = "#20140c";
-    ctx.fillRect(148, 147, 36, 36);
-    ctx.fillStyle = "#482b17";
-    ctx.fillRect(149, 148, 34, 34);
-    ctx.fillStyle = "#2b180c";
-    ctx.fillRect(163, 183, 6, 23);
+    // Ergonomic Pixel Studio Chair (contoured backrest, armrests, cylinder & caster base)
+    // Chair armrests peeking cleanly beside backrest
+    ctx.fillStyle = "#18120e";
+    ctx.fillRect(146, 159, 4, 13);
+    ctx.fillRect(184, 159, 4, 13);
+    ctx.fillStyle = "#3c4149";
+    ctx.fillRect(147, 160, 2, 11);
+    ctx.fillRect(185, 160, 2, 11);
+
+    // Contoured backrest with stepped rounded corners
+    ctx.fillStyle = "#18120e";
+    ctx.fillRect(152, 144, 30, 1);
+    ctx.fillRect(150, 145, 34, 2);
+    ctx.fillRect(149, 147, 36, 32);
+    ctx.fillRect(150, 179, 34, 2);
+    ctx.fillRect(152, 181, 30, 2);
+
+    // Charcoal leather outer frame & padded inner cushion
+    ctx.fillStyle = "#26252a";
+    ctx.fillRect(152, 145, 30, 36);
+    ctx.fillRect(150, 147, 34, 32);
+    // Subtle inner cushion + lumbar highlight
+    ctx.fillStyle = "#36353c";
+    ctx.fillRect(153, 148, 28, 29);
+    ctx.fillStyle = "#45434c";
+    ctx.fillRect(155, 150, 24, 11);
+    ctx.fillRect(155, 165, 24, 10);
+    // Subtle stitched lumbar seam & warm amber studio accent
+    ctx.fillStyle = "#222126";
+    ctx.fillRect(153, 162, 28, 2);
+    ctx.fillStyle = "#e09f34";
+    ctx.fillRect(162, 146, 10, 1);
+
+    // Seat underside, metallic gas lift cylinder & 5-star caster base
+    ctx.fillStyle = "#18120e";
+    ctx.fillRect(159, 183, 16, 3);
+    ctx.fillStyle = "#3c4149";
+    ctx.fillRect(160, 183, 14, 2);
+    // Metallic cylinder
+    ctx.fillStyle = "#18120e";
+    ctx.fillRect(164, 186, 6, 12);
+    ctx.fillStyle = "#4b515c";
+    ctx.fillRect(165, 186, 4, 12);
+    ctx.fillStyle = "#7a8290";
+    ctx.fillRect(166, 186, 1, 12);
+    // 5-star splayed base & wheels
+    ctx.fillStyle = "#18120e";
+    ctx.fillRect(161, 197, 12, 3);
+    ctx.fillRect(155, 199, 24, 3);
+    ctx.fillRect(151, 201, 32, 2);
+    ctx.fillStyle = "#525864";
+    ctx.fillRect(162, 198, 10, 2);
+    ctx.fillRect(156, 200, 22, 1);
+    // Caster wheels
+    ctx.fillStyle = "#18120e";
+    ctx.fillRect(151, 203, 3, 3);
+    ctx.fillRect(165, 202, 4, 4);
+    ctx.fillRect(180, 203, 3, 3);
+    ctx.fillStyle = "#7a8290";
+    ctx.fillRect(152, 204, 1, 1);
+    ctx.fillRect(166, 203, 2, 2);
+    ctx.fillRect(181, 204, 1, 1);
 
     // 10. Yellow Retro Arcade Cabinet ("CONTACT")
     const ax = 24;

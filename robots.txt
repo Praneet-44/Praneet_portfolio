@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://praneet-44.github.io/Praneet_portfolio/sitemap.xml
