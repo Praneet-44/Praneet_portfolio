@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Praneet K — Full Stack Developer | Interactive Pixel Studio</title>
+  <meta name="description" content="Interactive pixel-studio portfolio of Praneet K, Full Stack Developer and B.Sc. Information Technology student in Coimbatore. Explore projects, skills, certifications, and contact details.">
+  <link rel="icon" type="image/svg+xml" href="assets/icons/favicon.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Silkscreen:wght@400;700&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/styles.css?v=17">
+</head>
+<body class="page-home">
+  <!-- Pre-Intro Screen -->
+  <div class="pre-intro" id="pre-intro" role="dialog" aria-label="Welcome intro for Praneet K">
+    <div class="pre-intro-stage">
+      <div class="pre-intro-wordmark-wrap">
+        <div class="pre-intro-dropper" id="pre-intro-dropper" aria-hidden="true">
+          <canvas class="pre-intro-char-canvas" id="pre-intro-char-canvas" width="54" height="72"></canvas>
+        </div>
+        <div class="pre-intro-name" id="pre-intro-name" aria-label="PRANEET K"></div>
+      </div>
+
+      <div class="pre-intro-content" id="pre-intro-content">
+        <div class="pre-intro-badge">FULL STACK DEVELOPER · COIMBATORE, IN</div>
+        <p class="pre-intro-sub">
+          B.Sc. Information Technology student building full-stack web applications, Vibe Coding workflows, and AI Prompt Engineering solutions.
+        </p>
+        <div class="pre-intro-pills">
+          <span class="pre-intro-pill">5 Projects</span>
+          <span class="pre-intro-pill">8 Certifications</span>
+          <span class="pre-intro-pill">1 Research Paper</span>
+          <span class="pre-intro-pill">Open to Work</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="pre-intro-curtain" id="pre-intro-curtain" aria-hidden="true"></div>
+    <button class="pre-intro-skip" id="pre-intro-skip" type="button">Skip Intro →</button>
+  </div>
+
+  <div id="site-header"></div>
+
+  <main id="main-content">
+    <!-- Hero Pixel Room + Scroll / PC-Click Zoom-to-Window Stage -->
+    <section class="hero-scroll-stage" id="hero-scroll-stage" aria-label="Interactive pixel studio room and selected work">
+      <div class="hero-sticky-viewport">
+        <!-- Camera layer that scales toward the sunset window on scroll or PC click -->
+        <div class="room-camera" id="room-camera">
+          <canvas
+            class="room-canvas"
+            id="room-canvas"
+            aria-label="Pixel-art developer studio room with laptop for Work, notepad for Skills, tabletop photo frame for About, and yellow arcade cabinet for Contact"
+            role="img"
+          ></canvas>
+          <div class="room-hotspots" id="room-hotspots"></div>
+        </div>
+
+        <!-- Accessible heading for screen readers -->
+        <h1 class="sr-only">Praneet K — Full Stack Developer Interactive Pixel Studio</h1>
+
+        <!-- Room Object Legend -->
+        <div class="room-legend" id="room-legend" aria-hidden="true">
+          <span><span class="room-legend-key">Laptop</span> Work</span>
+          <span><span class="room-legend-key">Notepad</span> Skills</span>
+          <span><span class="room-legend-key">Photo Frame</span> About</span>
+          <span><span class="room-legend-key">Arcade</span> Contact</span>
+        </div>
+
+        <!-- Zoomed Sunset Window Overlay: Selected Work -->
+        <div class="window-showcase-layer" id="window-showcase-layer" aria-label="Selected Work inside studio window">
+          <canvas class="window-backdrop-sky" id="window-sky-canvas" aria-hidden="true"></canvas>
+
+          <div class="window-top-bar">
+            <h2 class="window-heading">Selected Work</h2>
+            <div style="display:flex; gap:8px; flex-wrap:wrap;">
+              <button class="btn btn-glass btn-sm" id="back-to-room-btn" type="button" style="background:rgba(17,14,12,0.82);">
+                ← Back to Room
+              </button>
+              <a class="btn btn-primary btn-sm" href="work.html">
+                All Work &amp; Experience →
+              </a>
+            </div>
+          </div>
+
+          <div class="window-frame">
+            <div class="window-work-grid" id="window-work-grid"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Below-the-fold Quick Studio Overview -->
+    <section class="studio-overview" aria-labelledby="overview-title">
+      <div class="container">
+        <div class="about-layout" style="align-items:center;">
+          <div class="polaroid-frame" style="max-width:290px;">
+            <div class="polaroid-photo-wrap is-square">
+              <img
+                src="assets/images/praneet-studio.jpg"
+                alt="Praneet K — monochrome studio reflection portrait"
+                loading="lazy"
+              >
+            </div>
+            <div class="polaroid-caption">
+              <span>Praneet K</span>
+              <span>Coimbatore · IN</span>
+            </div>
+          </div>
+
+          <div>
+            <span class="eyebrow">Studio Summary</span>
+            <h2 class="page-title" id="overview-title" style="font-size:clamp(1.6rem, 3vw, 2.3rem);">
+              Building full-stack software with clarity and craft.
+            </h2>
+            <p class="page-subtitle" style="margin-bottom:22px;">
+              Motivated Information Technology student passionate about software development, web technologies, Vibe Coding, and AI Prompt Engineering. Seeking opportunities to apply technical skills, contribute to innovative projects, and gain hands-on experience in emerging technologies.
+            </p>
+
+            <div class="grid-3" style="margin-bottom:24px;">
+              <div class="stat-card">
+                <div class="stat-value">5</div>
+                <div class="stat-label">Full-Stack &amp; Web Projects</div>
+              </div>
+              <div class="stat-card">
+                <div class="stat-value">8</div>
+                <div class="stat-label">Certifications &amp; Training</div>
+              </div>
+              <div class="stat-card">
+                <div class="stat-value">1</div>
+                <div class="stat-label">International Conference Paper</div>
+              </div>
+            </div>
+
+            <div style="display:flex; flex-wrap:wrap; gap:10px;">
+              <a class="btn btn-primary" href="work.html">Explore Projects &amp; Internship →</a>
+              <a class="btn btn-glass" href="skills.html">View Technical Skills</a>
+              <a class="btn btn-glass" href="about.html">Bio &amp; Credentials</a>
+              <a class="btn btn-glass" href="contact.html">Contact Me</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <div id="site-footer"></div>
+
+  <script src="js/content.js?v=16"></script></script>
+  <script src="js/main.js?v=11"></script>
+  <script src="js/character.js?v=15"></script>
+  <script src="js/intro.js?v=12"></script>
+  <script src="js/room.js?v=11"></script>
+</body>
+</html>

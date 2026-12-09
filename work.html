@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Work &amp; Experience — Praneet K</title>
+  <meta name="description" content="Explore five full-stack and web development projects plus Front-End Development Internship experience by Praneet K.">
+  <link rel="icon" type="image/svg+xml" href="assets/icons/favicon.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Silkscreen:wght@400;700&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/styles.css?v=17">
+</head>
+<body class="page-inner">
+  <div id="site-header"></div>
+
+  <main id="main-content" class="page-main">
+    <div class="container">
+      <header class="page-hero">
+        <span class="eyebrow">Work &amp; Experience</span>
+        <h1 class="page-title">Selected Projects &amp; Internship</h1>
+        <p class="page-subtitle">
+          Five full-stack and web applications built across React, Next.js, Node.js, Express, Supabase, MongoDB, and PostgreSQL, alongside hands-on front-end internship experience.
+        </p>
+      </header>
+
+      <!-- Internship Experience (FR-22) -->
+      <section class="section-block" style="margin-top:0;" aria-labelledby="experience-heading">
+        <h2 class="section-heading" id="experience-heading">
+          <span>Experience</span>
+          <span class="chip chip-accent">Coimbatore</span>
+        </h2>
+        <div id="experience-list"></div>
+      </section>
+
+      <!-- Projects with Tech Stack Filter (FR-20, FR-21, FR-23) -->
+      <section class="section-block" aria-labelledby="projects-heading">
+        <h2 class="section-heading" id="projects-heading">
+          <span>Projects</span>
+          <span style="font-family:var(--font-mono); font-size:0.82rem; color:var(--text-muted);" id="project-count"></span>
+        </h2>
+
+        <div class="filter-bar" id="project-filters" role="group" aria-label="Filter projects by technology"></div>
+        <div class="grid-2" id="projects-grid"></div>
+      </section>
+    </div>
+  </main>
+
+  <div id="site-footer"></div>
+
+  <script src="js/content.js?v=16"></script></script>
+  <script src="js/main.js?v=10"></script>
+  <script src="js/character.js?v=10"></script>
+  <script>
+    (function () {
+      const data = window.PORTFOLIO_DATA;
+      if (!data) return;
+
+      const expMount = document.getElementById("experience-list");
+      expMount.innerHTML = data.experience
+        .map(
+          (exp) => `
+          <article class="glass-card">
+            <div style="display:flex; flex-wrap:wrap; align-items:flex-start; justify-content:space-between; gap:12px; margin-bottom:10px;">
+              <div>
+                <h3 style="margin:0; font-family:var(--font-display); font-size:1.2rem;">${exp.role}</h3>
+                <p style="margin:4px 0 0; color:var(--accent); font-weight:600;">${exp.company}</p>
+              </div>
+              <div class="chip-list">
+                <span class="chip chip-accent">${exp.period}</span>
+                <span class="chip">${exp.location}</span>
+              </div>
+            </div>
+            <ul style="margin:12px 0 0; padding-left:20px; color:var(--text-secondary);">
+              ${exp.highlights.map((h) => `<li style="margin-bottom:4px;">${h}</li>`).join("")}
+            </ul>
+          </article>
+        `
+        )
+        .join("");
+
+      const filterDefs = [
+        { label: "All", match: null },
+        { label: "React", match: "react" },
+        { label: "Node.js", match: "node" },
+        { label: "Next.js", match: "next" },
+        { label: "Supabase", match: "supabase" },
+        { label: "MongoDB", match: "mongodb" },
+        { label: "PostgreSQL", match: "postgresql" },
+        { label: "HTML & CSS", match: "html" }
+      ];
+
+      let activeFilter = "All";
+      const filterBar = document.getElementById("project-filters");
+      const grid = document.getElementById("projects-grid");
+      const countEl = document.getElementById("project-count");
+
+      function renderProjects() {
+        const currentDef = filterDefs.find((f) => f.label === activeFilter) || filterDefs[0];
+        const filtered = data.projects.filter((proj) => {
+          if (!currentDef.match) return true;
+          return proj.techStack.some((t) => t.toLowerCase().includes(currentDef.match));
+        });
+
+        countEl.textContent = `${filtered.length} of ${data.projects.length} shown`;
+        grid.innerHTML = filtered
+          .map((proj) => window.createProjectCardHTML(proj, false))
+          .join("");
+      }
+
+      function renderFilters() {
+        filterBar.innerHTML = filterDefs
+          .map(
+            (f) => `
+            <button
+              type="button"
+              class="filter-btn${f.label === activeFilter ? " is-active" : ""}"
+              data-filter="${f.label}"
+            >${f.label}</button>
+          `
+          )
+          .join("");
+
+        filterBar.querySelectorAll(".filter-btn").forEach((btn) => {
+          btn.addEventListener("click", () => {
+            activeFilter = btn.dataset.filter;
+            renderFilters();
+            renderProjects();
+          });
+        });
+      }
+
+      renderFilters();
+      renderProjects();
+    })();
+  </script>
+</body>
+</html>

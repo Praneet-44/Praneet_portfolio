@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Skills &amp; Tools — Praneet K</title>
+  <meta name="description" content="Technical skills, programming languages, databases, testing tools, platforms, soft skills, and languages known by Praneet K.">
+  <link rel="icon" type="image/svg+xml" href="assets/icons/favicon.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Silkscreen:wght@400;700&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/styles.css?v=10">
+</head>
+<body class="page-inner">
+  <div id="site-header"></div>
+
+  <main id="main-content" class="page-main">
+    <div class="container">
+      <header class="page-hero">
+        <span class="eyebrow">Notepad · Capabilities</span>
+        <h1 class="page-title">Skills, Stack &amp; Platforms</h1>
+        <p class="page-subtitle">
+          Core languages, full-stack frameworks, databases, performance testing, AI-assisted engineering workflows, and collaborative strengths.
+        </p>
+      </header>
+
+      <div class="grid-2" id="skills-grid"></div>
+    </div>
+  </main>
+
+  <div id="site-footer"></div>
+
+  <script src="js/content.js?v=10"></script>
+  <script src="js/main.js?v=10"></script>
+  <script src="js/character.js?v=10"></script>
+  <script>
+    (function () {
+      const data = window.PORTFOLIO_DATA;
+      const mount = document.getElementById("skills-grid");
+      if (!data || !mount) return;
+
+      mount.innerHTML = data.skills
+        .map(
+          (group) => `
+          <section class="glass-card" aria-label="${group.category}">
+            <h2 class="skills-group-title">${group.category}</h2>
+            <div class="chip-list" style="gap:9px;">
+              ${group.items.map((item) => `<span class="skill-chip">${item}</span>`).join("")}
+            </div>
+          </section>
+        `
+        )
+        .join("");
+    })();
+  </script>
+</body>
+</html>

@@ -1,0 +1,7 @@
+# Raw source photos (copied to assets/images/)
+WhatsApp Image *.jpeg
+
+# OS & editor artifacts
+.DS_Store
+Thumbs.db
+.vscode/

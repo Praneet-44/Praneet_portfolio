@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>About — Praneet K</title>
+  <meta name="description" content="Biography, objective, education, 8 certifications and training, research publication, and event participation of Praneet K.">
+  <link rel="icon" type="image/svg+xml" href="assets/icons/favicon.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Silkscreen:wght@400;700&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/styles.css?v=10">
+</head>
+<body class="page-inner">
+  <div id="site-header"></div>
+
+  <main id="main-content" class="page-main">
+    <div class="container">
+      <header class="page-hero">
+        <span class="eyebrow">Monitor · Profile</span>
+        <h1 class="page-title">Biography &amp; Credentials</h1>
+        <p class="page-subtitle">
+          B.Sc. Information Technology student in Coimbatore combining full-stack engineering with AI Prompt Engineering and Vibe Coding.
+        </p>
+      </header>
+
+      <!-- Polaroid Portrait + Objective & Stats (FR-26, FR-27) -->
+      <section class="about-layout" aria-labelledby="objective-heading">
+        <div class="polaroid-stack">
+          <figure class="polaroid-frame" style="margin:0;">
+            <div class="polaroid-photo-wrap">
+              <img
+                src="assets/images/praneet-portrait.jpg"
+                alt="Portrait of Praneet K in formal attire"
+                loading="eager"
+              >
+            </div>
+            <figcaption class="polaroid-caption">
+              <span>Praneet K</span>
+              <span>Coimbatore · 2026</span>
+            </figcaption>
+          </figure>
+
+          <figure class="polaroid-frame is-alt" style="margin:0;">
+            <div class="polaroid-photo-wrap is-square">
+              <img
+                src="assets/images/praneet-studio.jpg"
+                alt="Monochrome window reflection portrait of Praneet K"
+                loading="lazy"
+              >
+            </div>
+            <figcaption class="polaroid-caption">
+              <span>Studio Reflection</span>
+              <span>Full Stack · AI</span>
+            </figcaption>
+          </figure>
+        </div>
+
+        <div>
+          <div class="glass-card" style="margin-bottom:20px;">
+            <h2 id="objective-heading" style="margin:0 0 10px; font-family:var(--font-display); font-size:1.35rem; color:var(--accent-bright);">
+              Objective
+            </h2>
+            <p id="objective-text" style="margin:0; color:var(--text-primary); font-size:1.03rem;"></p>
+          </div>
+
+          <div class="grid-3" id="stats-grid" style="margin-bottom:24px;"></div>
+
+          <!-- Education (FR-28) -->
+          <section aria-labelledby="education-heading">
+            <h2 class="section-heading" id="education-heading">Education</h2>
+            <div class="grid-2" id="education-list"></div>
+          </section>
+        </div>
+      </section>
+
+      <!-- Certifications and Training (FR-29) -->
+      <section class="section-block" aria-labelledby="certs-heading">
+        <h2 class="section-heading" id="certs-heading">
+          <span>Certifications &amp; Training</span>
+          <span class="chip chip-accent">8 Completed</span>
+        </h2>
+        <div class="grid-2" id="certs-list"></div>
+      </section>
+
+      <!-- Research Paper & Technical Events (FR-30) -->
+      <section class="section-block" aria-labelledby="pubs-heading">
+        <h2 class="section-heading" id="pubs-heading">Publications &amp; Technical Participation</h2>
+        <div class="grid-2">
+          <div id="publications-list"></div>
+          <div id="events-list" style="display:flex; flex-direction:column; gap:16px;"></div>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <div id="site-footer"></div>
+
+  <script src="js/content.js?v=10"></script>
+  <script src="js/main.js?v=10"></script>
+  <script src="js/character.js?v=10"></script>
+  <script>
+    (function () {
+      const data = window.PORTFOLIO_DATA;
+      if (!data) return;
+
+      document.getElementById("objective-text").textContent = data.profile.objective;
+
+      document.getElementById("stats-grid").innerHTML = data.stats
+        .map(
+          (s) => `
+          <div class="stat-card">
+            <div class="stat-value">${s.value}</div>
+            <div class="stat-label">${s.label}</div>
+          </div>
+        `
+        )
+        .join("");
+
+      document.getElementById("education-list").innerHTML = data.education
+        .map(
+          (edu) => `
+          <article class="glass-card">
+            <span class="chip chip-accent" style="margin-bottom:10px;">${edu.period}</span>
+            <h3 style="margin:0 0 6px; font-family:var(--font-display); font-size:1.05rem;">${edu.degree}</h3>
+            <p style="margin:0; color:var(--text-secondary); font-size:0.92rem;">${edu.institution}</p>
+            <p style="margin:4px 0 0; color:var(--text-muted); font-family:var(--font-mono); font-size:0.78rem;">${edu.location}</p>
+          </article>
+        `
+        )
+        .join("");
+
+      document.getElementById("certs-list").innerHTML = data.certifications
+        .map(
+          (cert) => `
+          <article class="glass-card">
+            <div style="display:flex; justify-content:space-between; align-items:flex-start; gap:10px; margin-bottom:6px;">
+              <h3 style="margin:0; font-family:var(--font-display); font-size:1.03rem;">${cert.title}</h3>
+              ${cert.score ? `<span class="chip chip-accent">${cert.score}</span>` : ""}
+            </div>
+            <p style="margin:0; color:var(--text-secondary); font-size:0.9rem;">${cert.issuer}</p>
+            <div style="margin-top:8px; display:flex; flex-wrap:wrap; gap:8px; align-items:center;">
+              <span class="chip">${cert.date}</span>
+              ${cert.detail ? `<span style="font-size:0.82rem; color:var(--text-muted);">${cert.detail}</span>` : ""}
+            </div>
+          </article>
+        `
+        )
+        .join("");
+
+      document.getElementById("publications-list").innerHTML = data.publications
+        .map(
+          (pub) => `
+          <article class="glass-card" style="height:100%;">
+            <span class="chip chip-accent" style="margin-bottom:10px;">Research Paper</span>
+            <h3 style="margin:0 0 8px; font-family:var(--font-display); font-size:1.12rem;">${pub.title}</h3>
+            <p style="margin:0 0 12px; color:var(--accent); font-size:0.88rem; font-weight:600;">${pub.venue}</p>
+            <ul style="margin:0; padding-left:18px; color:var(--text-secondary); font-size:0.92rem;">
+              ${pub.points.map((pt) => `<li style="margin-bottom:6px;">${pt}</li>`).join("")}
+            </ul>
+          </article>
+        `
+        )
+        .join("");
+
+      document.getElementById("events-list").innerHTML = data.events
+        .map(
+          (ev) => `
+          <article class="glass-card">
+            <span class="chip" style="margin-bottom:8px;">Event Participation</span>
+            <h3 style="margin:0 0 6px; font-family:var(--font-display); font-size:1.04rem;">${ev.title}</h3>
+            <p style="margin:0 0 8px; color:var(--accent); font-size:0.86rem;">${ev.organizer}</p>
+            <p style="margin:0; color:var(--text-secondary); font-size:0.9rem;">${ev.detail}</p>
+          </article>
+        `
+        )
+        .join("");
+    })();
+  </script>
+</body>
+</html>
