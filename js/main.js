@@ -145,11 +145,12 @@
         <div class="container footer-inner">
           <div>
             <strong style="color:var(--text-primary);">${data.profile.name}</strong>
-            <span> · ${data.profile.role} · © ${year}</span>
+            <span> (praneet-44) · ${data.profile.role} · © ${year}</span>
           </div>
           <div class="footer-links">
             <a href="mailto:${data.profile.email}">${data.profile.email}</a>
-            <a href="${data.profile.github}" target="_blank" rel="noopener noreferrer">GitHub</a>
+            <a href="${data.profile.github}" target="_blank" rel="noopener noreferrer">GitHub (Praneet-44)</a>
+            <a href="https://github.com/Praneet-44/Praneet_portfolio" target="_blank" rel="noopener noreferrer">Praneet_portfolio</a>
             <a href="${data.profile.linkedin}" target="_blank" rel="noopener noreferrer">LinkedIn</a>
             <a href="${data.profile.resumeUrl}" download="Praneet_K_Resume.pdf">Resume</a>
           </div>
