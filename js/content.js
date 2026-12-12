@@ -110,8 +110,8 @@ window.PORTFOLIO_DATA = {
       index: "05",
       name: "Portfolio Website",
       techStack: ["HTML", "CSS", "JavaScript"],
-      image: "assets/images/projects/personal%20portfolio%20.png",
-      imagePlaceholderNote: "assets/images/projects/personal portfolio .png",
+      image: "assets/images/projects/personal-portfolio.png",
+      imagePlaceholderNote: "assets/images/projects/personal-portfolio.png",
       description: "",
       liveUrl: "",
       githubUrl: ""

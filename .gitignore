@@ -1,7 +1,36 @@
-# Raw source photos (copied to assets/images/)
+# Original source photographs & private/local documents (not required for deployment)
 WhatsApp Image *.jpeg
+Praneet_K_Full_stack.pdf
+frd
 
-# OS & editor artifacts
+# Operating system files
 .DS_Store
 Thumbs.db
+desktop.ini
+ehthumbs.db
+
+# IDE & editor configuration
 .vscode/
+.idea/
+*.swp
+*.swo
+
+# Temporary files & logs
+*.log
+*.tmp
+tmp/
+temp/
+
+# Environment variables & secrets
+.env
+.env.*
+
+# Dependencies & build output
+node_modules/
+dist/
+build/
+out/
+.next/
+
+# Vercel local configuration
+.vercel/
