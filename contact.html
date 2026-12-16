@@ -80,12 +80,11 @@
             Send a Message
           </h2>
 
-          <form id="contact-form" name="portfolio-contact" method="POST" data-netlify="true"
-            netlify-honeypot="bot-field" novalidate>
-            <input type="hidden" name="form-name" value="portfolio-contact">
+          <form id="contact-form" name="portfolio-contact" action="https://formsubmit.co/praneetpf@gmail.com"
+            method="POST" novalidate>
             <div class="honeypot-field" aria-hidden="true">
               <label for="bot-field">Leave this empty</label>
-              <input id="bot-field" name="bot-field" type="text" tabindex="-1" autocomplete="off">
+              <input id="bot-field" name="_honey" type="text" tabindex="-1" autocomplete="off">
             </div>
 
             <div class="form-grid">
@@ -138,6 +137,7 @@
     (function () {
       const form = document.getElementById("contact-form");
       const statusBox = document.getElementById("form-status");
+      const submitBtn = document.getElementById("contact-submit-btn");
       if (!form || !statusBox) return;
 
       const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
@@ -153,7 +153,7 @@
         statusBox.textContent = "";
 
         // Honeypot check (FR-35)
-        const botValue = form.elements["bot-field"].value.trim();
+        const botValue = form.elements["_honey"].value.trim();
         if (botValue) {
           return;
         }
@@ -192,28 +192,58 @@
           return;
         }
 
-        // Submit cleanly when hosted on Netlify Forms, or gracefully fall back locally/on static preview
+        const isLocalPreview =
+          window.location.protocol === "file:" ||
+          window.location.hostname === "localhost" ||
+          window.location.hostname === "127.0.0.1";
+
+        if (submitBtn) {
+          submitBtn.disabled = true;
+          submitBtn.textContent = "Sending...";
+        }
+
         try {
-          const isHttpHost = window.location.protocol.startsWith("http") && !window.location.hostname.includes("localhost") && window.location.hostname !== "127.0.0.1";
-          if (isHttpHost) {
-            const body = new URLSearchParams(new FormData(form)).toString();
-            const res = await fetch("/", {
+          if (!isLocalPreview) {
+            const res = await fetch("https://formsubmit.co/ajax/praneetpf@gmail.com", {
               method: "POST",
-              headers: { "Content-Type": "application/x-www-form-urlencoded" },
-              body
+              headers: {
+                "Content-Type": "application/json",
+                "Accept": "application/json"
+              },
+              body: JSON.stringify({
+                name: name,
+                email: email,
+                subject: subject,
+                message: message,
+                _subject: "Portfolio Contact: " + subject,
+                _replyto: email,
+                _template: "table"
+              })
             });
-            if (!res.ok) throw new Error("Network response was not ok");
+            const data = await res.json().catch(() => ({}));
+            if (!res.ok || (data.success !== "true" && data.success !== true)) {
+              throw new Error(data.message || "Unable to send message");
+            }
           }
           form.reset();
           statusBox.className = "form-status is-success";
           statusBox.textContent =
             "Thanks, " +
             name +
-            "! Your message has been validated and prepared. You can also reach Praneet directly at praneetpf@gmail.com.";
+            "! Your message has been sent to Praneet (praneetpf@gmail.com).";
         } catch (err) {
           statusBox.className = "form-status is-error";
-          statusBox.textContent =
-            "Could not reach the form endpoint right now. Please email praneetpf@gmail.com directly.";
+          statusBox.innerHTML =
+            'Could not reach the mail service right now. Please email <a href="mailto:praneetpf@gmail.com?subject=' +
+            encodeURIComponent(subject) +
+            '&body=' +
+            encodeURIComponent("From: " + name + " (" + email + ")\n\n" + message) +
+            '" style="text-decoration:underline; color:inherit;">praneetpf@gmail.com</a> directly.';
+        } finally {
+          if (submitBtn) {
+            submitBtn.disabled = false;
+            submitBtn.textContent = "Send Message →";
+          }
         }
       });
     })();
