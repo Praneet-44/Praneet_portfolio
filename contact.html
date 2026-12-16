@@ -24,7 +24,7 @@
   <link
     href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Silkscreen:wght@400;700&family=Space+Grotesk:wght@600;700&display=swap"
     rel="stylesheet">
-  <link rel="stylesheet" href="css/styles.css?v=21">
+  <link rel="stylesheet" href="css/styles.css?v=22">
 </head>
 
 <body class="page-inner">
@@ -84,7 +84,7 @@
             method="POST" novalidate>
             <div class="honeypot-field" aria-hidden="true">
               <label for="bot-field">Leave this empty</label>
-              <input id="bot-field" name="_honey" type="text" tabindex="-1" autocomplete="off">
+              <input id="bot-field" name="_honey" type="text" tabindex="-1" autocomplete="new-password">
             </div>
 
             <div class="form-grid">
@@ -181,8 +181,8 @@
           setFieldError("subject", "Please enter a subject.");
           valid = false;
         }
-        if (message.length < 8) {
-          setFieldError("message", "Please enter a message (at least 8 characters).");
+        if (message.length < 2) {
+          setFieldError("message", "Please enter a message.");
           valid = false;
         }
 
@@ -201,15 +201,23 @@
           submitBtn.disabled = true;
           submitBtn.textContent = "Sending...";
         }
+        statusBox.className = "form-status is-pending";
+        statusBox.textContent = "Sending your message to Praneet (this may take a few seconds)...";
 
+        let timeoutId = null;
         try {
           if (!isLocalPreview) {
+            const controller = typeof AbortController !== "undefined" ? new AbortController() : null;
+            if (controller) {
+              timeoutId = setTimeout(() => controller.abort(), 28000);
+            }
             const res = await fetch("https://formsubmit.co/ajax/praneetpf@gmail.com", {
               method: "POST",
               headers: {
                 "Content-Type": "application/json",
                 "Accept": "application/json"
               },
+              signal: controller ? controller.signal : undefined,
               body: JSON.stringify({
                 name: name,
                 email: email,
@@ -217,7 +225,8 @@
                 message: message,
                 _subject: "Portfolio Contact: " + subject,
                 _replyto: email,
-                _template: "table"
+                _template: "table",
+                _captcha: false
               })
             });
             const data = await res.json().catch(() => ({}));
@@ -233,13 +242,21 @@
             "! Your message has been sent to Praneet (praneetpf@gmail.com).";
         } catch (err) {
           statusBox.className = "form-status is-error";
+          const detail =
+            err && err.name === "AbortError"
+              ? "The mail server took too long to respond. "
+              : err && err.message
+              ? err.message + " "
+              : "";
           statusBox.innerHTML =
-            'Could not reach the mail service right now. Please email <a href="mailto:praneetpf@gmail.com?subject=' +
+            detail +
+            'Please email <a href="mailto:praneetpf@gmail.com?subject=' +
             encodeURIComponent(subject) +
             '&body=' +
             encodeURIComponent("From: " + name + " (" + email + ")\n\n" + message) +
             '" style="text-decoration:underline; color:inherit;">praneetpf@gmail.com</a> directly.';
         } finally {
+          if (timeoutId) clearTimeout(timeoutId);
           if (submitBtn) {
             submitBtn.disabled = false;
             submitBtn.textContent = "Send Message →";

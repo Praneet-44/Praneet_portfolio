@@ -1269,6 +1269,13 @@ body.page-inner .project-card:hover {
   display: none;
 }
 
+.form-status.is-pending {
+  display: block;
+  background: var(--accent-dim);
+  border: 1px solid var(--accent-border);
+  color: var(--accent-bright);
+}
+
 .form-status.is-success {
   display: block;
   background: rgba(92, 212, 139, 0.12);
