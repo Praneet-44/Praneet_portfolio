@@ -80,12 +80,11 @@
             Send a Message
           </h2>
 
-          <form id="contact-form" name="portfolio-contact" action="https://formsubmit.co/praneetpf@gmail.com"
+          <form id="contact-form" name="portfolio-contact" action="https://api.web3forms.com/submit"
             method="POST" novalidate>
-            <div class="honeypot-field" aria-hidden="true">
-              <label for="bot-field">Leave this empty</label>
-              <input id="bot-field" name="_honey" type="text" tabindex="-1" autocomplete="new-password">
-            </div>
+            <input type="hidden" name="access_key" value="76f42ebf-956c-4567-9436-82b538e91b77">
+            <input type="hidden" name="from_name" value="Praneet K Portfolio">
+            <input type="checkbox" id="bot-field" name="botcheck" tabindex="-1" style="display:none;" aria-hidden="true">
 
             <div class="form-grid">
               <div class="form-field">
@@ -153,8 +152,8 @@
         statusBox.textContent = "";
 
         // Honeypot check (FR-35)
-        const botValue = form.elements["_honey"].value.trim();
-        if (botValue) {
+        const botField = form.elements["botcheck"];
+        if (botField && botField.checked) {
           return;
         }
 
@@ -202,16 +201,16 @@
           submitBtn.textContent = "Sending...";
         }
         statusBox.className = "form-status is-pending";
-        statusBox.textContent = "Sending your message to Praneet (this may take a few seconds)...";
+        statusBox.textContent = "Sending your message to Praneet...";
 
         let timeoutId = null;
         try {
           if (!isLocalPreview) {
             const controller = typeof AbortController !== "undefined" ? new AbortController() : null;
             if (controller) {
-              timeoutId = setTimeout(() => controller.abort(), 28000);
+              timeoutId = setTimeout(() => controller.abort(), 15000);
             }
-            const res = await fetch("https://formsubmit.co/ajax/praneetpf@gmail.com", {
+            const res = await fetch("https://api.web3forms.com/submit", {
               method: "POST",
               headers: {
                 "Content-Type": "application/json",
@@ -219,18 +218,18 @@
               },
               signal: controller ? controller.signal : undefined,
               body: JSON.stringify({
+                access_key: "76f42ebf-956c-4567-9436-82b538e91b77",
+                from_name: "Praneet K Portfolio",
+                subject: "Portfolio Contact: " + subject,
                 name: name,
                 email: email,
-                subject: subject,
+                replyto: email,
                 message: message,
-                _subject: "Portfolio Contact: " + subject,
-                _replyto: email,
-                _template: "table",
-                _captcha: false
+                botcheck: false
               })
             });
             const data = await res.json().catch(() => ({}));
-            if (!res.ok || (data.success !== "true" && data.success !== true)) {
+            if (!res.ok || data.success !== true) {
               throw new Error(data.message || "Unable to send message");
             }
           }
